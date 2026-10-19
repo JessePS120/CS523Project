@@ -1,0 +1,7 @@
+#Ignore all raw data from the eVED Dataset 
+*.xlsx 
+*.csv
+eVED/
+
+#Ignore python virtual environment
+venv/ 
