@@ -5,3 +5,6 @@ eVED/
 
 #Ignore python virtual environment
 venv/ 
+
+#Ignore Generated Data
+data/*
