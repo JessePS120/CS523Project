@@ -1,0 +1,140 @@
+\documentclass[11pt]{article}
+
+% --- Core Packages ---
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry} % Standard 1-inch margins
+\usepackage{amsmath, amssymb, amsfonts} % Math support
+\usepackage{graphicx} % Image support
+\usepackage{booktabs} % Professional tables
+\usepackage{hyperref} % Clickable links
+\usepackage{enumitem} % Better control over lists
+\usepackage{xcolor}
+
+% --- Custom Formatting ---
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,      
+    urlcolor=cyan,
+    citecolor=blue,
+}
+
+% --- Project Details ---
+\title{\textbf{Project Proposal: Energy Consumption Analysis Across Engine Types}}
+\author{
+    \textbf{Team Members:} \\
+    Jesse Seidel (jpseidel@crimson.ua.edu) \\
+    Joseff Ribble (jcribble@crimson.ua.edu) \\
+    \vspace{5pt} \\
+    \textit{Course: CS 523 - Python for BigData} \\
+    \textit{Instructor: Prof. Sayanton Dibbo}
+}
+\date{\today}
+
+\begin{document}
+
+\maketitle
+
+\section{Problem Statement}
+% Provide a concise description of the problem you are addressing. Why is this problem important? What are the current limitations in this area? What has not explored and what made you explore this problem in this project?
+
+It is extremely important for automakers, fleet planners, and consumers to understand how vehicle energy consumption rates can change based on operating conditions, so that they can make informed decisions. Understanding which vehicle types are more sensitive to changes in operating conditions can assist in predicting vehicle range, planning for charging-infrastructure, and consumer decisions in colder environments. 
+
+Prior work has been done in this area with focus aimed at understanding how weather can affect electric vehicle energy consumption rates. For example, a study found that electric vehicles, driving at both cold and moderate temperatures, had a noticeable difference in their specific energy consumption compared to high temperatures \cite{ALWREIKAT2022122028}. However, this paper is limited by the fact that it only focuses on electric vehicles and does not offer comparisons between other vehicle types. 
+
+That is why we propose a project to study how energy consumption rates change for internal combustion engine vehicles (ICE), hybrid electric vehicles (HEV), and plug-in hybrid electric vehicles (PHEV) at higher and lower temperatures. To assist with prediction efforts, we also propose building a machine learning model to help predict vehicle energy consumption. These proposals are formalized into two research questions below. 
+
+\textbf{RQ1:} How does energy consumption per km change at low ambient temperatures for ICE, HEV, and PHEV vehicles and which vehicle type is the most affected? 
+
+\textbf{RQ2:} Can a machine learning model using polynomial regression or a random forest predict energy consumption per km for a trip, and which factors(temperature, speed, etc) contribute the most to these predictions? 
+
+
+\section{Proposed Solution}
+% Describe your approach. If you are developing a new model, explain the architecture. If you are conducting an empirical study (e.g., a new dataset pattern analysis using your learning techniques, frameworks/tools, etc.), explain the logic behind your methodology.
+Our approach will be built on a feature engineered version of the Vehicle Energy Dataset(VED) know as the Extended Vehicle Energy Dataset (eVED) \cite{9262035}\cite{11174415}. This dataset contains much of the information such as the energy consumption metrics and temperature values that we need. 
+The exact methodology and steps are mentioned in the Methodology \& Dataset section but to answer RQ1 we will: 
+\begin{enumerate} 
+    \item Clean the eVED dataset(remove NULL/Out of range values). 
+    \item Perform feature engineering(calculating energy consumption using the data provided by eVED). 
+    \item Define temperature bands(i.e. what is considered "cold", "moderate", and "hot"). 
+    \item Analyze the different car classes based on these bands and their energy consumption. 
+    \item Generate graphs showing the difference in energy consumption rates by vehicle and temperature. 
+    \item Report the analysis results and graphs. 
+\end{enumerate} 
+
+To answer RQ2 we will: 
+\begin{enumerate} 
+    \item Modify the cleaned and feature engineered dataset from RQ1 so that it can be fed into a machine learning model. 
+    \item Choose different parameters for the machine learning models. 
+    \item Feed the parameters into a polynomial regression and a random forest model. We choose these models because they are simple, easy to use, and their low hardware requirements should allow us to change their input parameters easily. Also, we can tell which parameters are the most useful by looking at the weights for the polynomial regression and the feature values for the random forest. 
+    \item Perform parameter optimization. 
+    \item Analyze how each model performs and how parameters affect the accuracy of each model. 
+    \item Report the analysis and make recommendations on what parameters should be used for future energy consumption prediction models. 
+\end{enumerate} 
+
+Our novel contributions for this project will be as follows: 
+\begin{enumerate} 
+    \item Producing an analysis of how temperature affects energy consumption not just for a single vehicle type but for multiple(ICE, HEV, and PHEV). This analysis will not just include whether or not temperature has an affect on energy consumption but by how much. 
+    \item Producing two machine learning models to predict energy consumption. This will be novel because of the large number of parameters used in their creation taken from the eVED dataset. The eVED paper itself creates a deep learning model for this but only uses vehicle speed for their predictions with the assumption that vehicle speed is the only fact that affects energy consumption \cite{11174415}. We will also produce recommendations for future machine learning models based on these results. 
+
+\end{enumerate} 
+
+% What will be your novel contribution in this project? 
+
+% Think a bit....Why is this unique? Because....
+% 1. I use this technique to analyze the specific this in ABC Dataset and found that this one is caused by the factor BBBB
+% 2. For the first time we analyze and found that .....
+
+
+\section{Background and Related Work}
+% Briefly mention 2--3 key papers or existing technologies that form the foundation of your work.
+For decades, Automobile manufacturers have been able to collect very high quality data on their cars. Although this information typically stays in house, researchers at the University of Michigan collected data on drivers in the Ann Arbor area and released it publicly. This led to the creation of VED, which allows researchers to conduct a large scale analysis of vehicle energy consumption \cite{9262035}. This would later be expanded into the eVED, the data set we intend to use. Following are two papers that guided our research direction.
+\begin{itemize}
+    \item  "Effects of ambient temperature and trip characteristics on the energy consumption of an electric vehicle." This work looks at electric vehicle consumption in relation to the weather/conditions. We hope to expand on this by also analyzing combustion engines and hybrid vehicles.
+    \item  "Extended vehicle energy dataset (eVED): An enhanced large-scale dataset for vehicle energy consumption analysis." This paper outlines the creation of the eVED dataset as an extension of the existing VED dataset. It adds various external data like improved GPS  traces, road info, intersection data, etc.\cite{11174415}
+\end{itemize}
+
+
+\section{Methodology \& Dataset}
+
+% [Image of a Big Data and machine learning workflow diagram]
+% scaler maybe → poly regression or tree → output threshold
+
+Detail the technical steps you will take:
+\begin{enumerate}
+    \item \textbf{Data Collection:} We will utilize the existing eVED dataset. % Which datasets (e.g., CIFAR-10, ImageNet, custom LLM traces) will you use?
+    \item \textbf{Implementation:} A lineup of Python, matplotlib, and Spark will allow us to process and analyze a large amount of data. Firstly, data will be loaded into Spark and cleaned of all NULL and out of range/incorrect values. The data will then be joined with the dataset information sheet(eVED keeps some separate metadata for the vehicle types). From here we will create thresholds for temperature and group by the car classes. Next, some feature engineering will be done to standardized energy consumption metrics across the three vehicle groups. Finally, graphs and confidence intervals  will be generated and useful information extracted for the final report. For example, a bar graph showing the median energy consumption for the vehicle types at a certain temperature range will be created. For our ML models, we  will use Scikit to train a prediction model. First, the data must be prepared for model creation by scaling large values. Next we will feed parameters into both a polynomial regression and random forest model. We will work to optimize the models before finally testing and reporting on their accuracy as well as any additional conclusions like the effectiveness of certain parameters. The hardware requirement for these models should be relatively low, and they will be trained using a local GPU.   % Which frameworks (PyTorch, TensorFlow) and hardware (Google Cloud, Local GPU) will be utilized? Which Big Data Frameworks are you using (e.g., Apache Spark and Dask)?
+    \item \textbf{Evaluation Metrics:} The temperature and energy consumption analysis will mostly have visual results in the form of graphs. However, we will also generate confidence intervals for each vehicle type to see if there is a statistically significant difference in how the energy consumption changes based on temperature.  If our machine learning model is capable of predicting trip energy consumption with a high accuracy, it will be considered a success."High accuracy" here will be based on: root mean squared error, mean absolute error, and $R^{2}$. We choose these metrics because they are common accuracy metrics for machine learning and we measure success by whether or not these metrics are higher than those published in previous papers such as the eVED dataset paper \cite{11174415}. % How will you measure success? (e.g., Accuracy, F1 Score, BLEU, PSNR, Robustness Score, Privacy Leakage Rate).
+\end{enumerate}
+
+
+\newpage
+\section{Project Timeline (Milestones)}
+\begin{table}[h]
+    \centering
+        \caption{Proposed Project Schedule}
+    \begin{tabular}{@{}llp{8cm}@{}}
+        \toprule
+        \textbf{Week}   & \textbf{Date} & \textbf{Deliverable / Goal} \\ \toprule
+        Week 1 & Oct 5  & Literature review and environment setup. \\
+        Week 2 & Oct 12 & Data preprocessing for RQ1. \\
+        Week 3 & Oct 19 & Analysis + Graphs for RQ1. \\
+        Week 4 & Oct 26 & Data cleaning + machine learning implementation for RQ2.\\
+        Week 5 & Nov 2  & Machine learning parameter optimization and results/analysis. \\
+        Week 7 & Nov 16 & Final analysis and report/presentation writing. \\ \bottomrule
+    \end{tabular}
+\end{table}
+
+
+\section{Division of Labor}
+Clearly state the responsibilities of each team member to ensure equitable contribution.
+% as a wise man once said "From each according to his ability, to each according to his needs"
+\begin{itemize}
+    \item \textbf{Joseff:} Dataset preprocessing, visualization/analysis for RQ1.
+    \item \textbf{Jesse:} Machine learning architecture design, training, and evaluation/analysis for RQ2.
+\end{itemize} % i don't really care to follow a division of labor.
+
+\bibliographystyle{plain}
+\bibliography{references}
+
+\end{document}
