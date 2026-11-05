@@ -1,0 +1,10 @@
+pyspark
+pandas
+numpy
+matplotlib
+scikit-learn
+openpyxl
+pyarrow
+meteostat>=2.0.0
+ipykernel
+
