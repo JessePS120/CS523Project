@@ -9,3 +9,6 @@ venv/
 
 #Ignore Generated Data
 data/*
+
+#Ignore any generated graphs 
+figures/ 
